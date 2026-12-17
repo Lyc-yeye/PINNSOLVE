@@ -5,13 +5,13 @@ import subprocess, hashlib, importlib.util, importlib.metadata, os, sysconfig
 
 def main():
     here=Path(__file__).resolve().parent
-    wheel=here/"pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl"
+    wheel=here/"pinnsolve-0.2.0rc4-py3-none-win_amd64.whl"
     print("Python",sys.version.split()[0],sys.executable,flush=True)
     if sys.version_info[:2]<(3,11) or sysconfig.get_platform()!="win-amd64":
         raise SystemExit("Use 64-bit Windows Python 3.11 or newer.")
     if not wheel.is_file():
         raise SystemExit("Extract the entire archive into one directory first.")
-    if hashlib.sha256(wheel.read_bytes()).hexdigest()!="842ca67ac0a39e3f582e118d5cab176049d1e444d67316f1f37810ed108611ec":
+    if hashlib.sha256(wheel.read_bytes()).hexdigest()!="f2067bf9d9630cfe7fcab5acd6f30611b4f898f9999ccd622e6ccec2deecf908":
         raise SystemExit("Wheel hash mismatch. Obtain a fresh copy from the author.")
     spec=importlib.util.find_spec("pinnsolve")
     if spec is not None:
@@ -19,7 +19,7 @@ def main():
             dist=importlib.metadata.distribution("pinnsolve")
             location=Path(dist.locate_file("pinnsolve/__init__.py")).resolve()
             ours=(location==Path(spec.origin).resolve() and (location.parent/"binaries.json").is_file()
-                  and dist.version in ("0.2.0rc2","0.2.0rc3") and dist.metadata.get("License")=="Proprietary")
+                  and dist.version in ("0.2.0rc2","0.2.0rc3","0.2.0rc4") and dist.metadata.get("License")=="Proprietary")
         except (importlib.metadata.PackageNotFoundError,TypeError):
             ours=False
         if not ours:
@@ -29,7 +29,7 @@ def main():
     for k in ("PIP_PREFIX","PIP_TARGET","PIP_USER","PIP_REQUIRE_VIRTUALENV"):
         if env.get(k) and k in ("PIP_PREFIX","PIP_TARGET"):
             raise SystemExit("Unexpected pip destination. Check "+k)
-    cmd=[sys.executable,"-B","-m","pip","install","--no-index","--no-deps","--no-compile","--no-cache-dir",str(wheel)]
+    cmd=[sys.executable,"-B","-m","pip","install","--no-index","--no-deps","--no-compile","--force-reinstall","--no-cache-dir",str(wheel)]
     subprocess.run(cmd,check=True,env=env)
     subprocess.run([sys.executable,"-B","-P","-c","import pinnsolve as ps;print(ps.__file__);print(ps.check_installation(deep=True))"],check=True,env=env)
     print("Ready. Use import pinnsolve as ps in this Python. Restart any running notebook kernel.")
