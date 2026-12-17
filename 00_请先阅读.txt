@@ -1,0 +1,32 @@
+﻿PINNSOLVE 0.2.0rc3   |   Windows x64   |   公开预览版
+
+请先完整解压到可写目录。安装与使用指南共 5 页，文件名为 PINNSOLVE_使用指南_rc3.pdf。
+
+1. 在平时运行自己项目的 64 位 Python 里打开并运行 install_here.py。
+   也可在本目录打开终端，先核对解释器，再安装。无需另装 3.11 或切换虚拟环境。
+
+   python -c "import sys; print(sys.executable)"
+   python install_here.py
+
+2. 依次试用以下脚本，每次运行一个。已验证安装和核心加载的版本为 3.11 到 3.15。
+   以下示例的参考值是解析值，实际计算结果和收敛状态请以本机报告为准。
+
+   python 01_heat.py
+   python 02_theory_rt.py
+   python 03_fluid_couette.py
+
+   01  自定义热方程，在 y=0.5、t=0.2 处应接近 0.85392350。
+   02  理论物理，矩形区域上的静态极小面。脚本会报告两点误差。
+   03  流体力学，非稳态 Couette 流。脚本会报告两点误差。
+
+3. 自己输入 PDE
+   复制 01_heat.py 后修改 problem 字典，保留 ps.solve(problem)。
+   也可以复制 my_problem.json 为 my_case.json，修改后执行以下命令。
+
+   python solve_local.py my_case.json
+
+   示例默认在工作目录的 pinnsolve_runs 中创建模型目录。请保留完整目录和对应版本的安装包。
+   本版接受部分方程结构，输入通过检查不能保证方程适定或数值收敛。请做独立精度核验。
+
+可下载并在本地使用，保留版权，请勿再分发。请勿使用公共索引上的同名包。
+反馈与合作请联系 liysh96@mail2.sysu.edu.cn。请勿发送敏感原始数据。

@@ -1,0 +1,10 @@
+__pycache__/
+*.log
+pinnsolve_runs/
+.venv/
+.env
+*.pyd
+*.pyx
+*.npz
+*.pt
+*.key

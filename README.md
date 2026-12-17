@@ -1,0 +1,59 @@
+# PINNSOLVE 0.2.0rc3
+
+面向理论物理与流体力学的本地 Python 求解库。使用 Windows x64 与 64 位 Python 3.11 及以上版本。3.11 至 3.15 已验证安装和核心加载。后续版本尚未验证。
+
+[项目主页](https://lyc-yeye.github.io/pinnsolve/) · [算例馆](https://lyc-yeye.github.io/pinnsolve/gallery.html) · [动态演示](https://lyc-yeye.github.io/pinnsolve/flow.html) · [中文指南](https://lyc-yeye.github.io/pinnsolve/downloads/guide.pdf)
+
+## 快速开始
+
+[直接下载完整 ZIP（58.7 MB）](https://raw.githubusercontent.com/Lyc-yeye/PINNSOLVE/main/downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip) · [项目下载目录](downloads/) · [校验清单](SHA256SUMS.txt)
+
+完整 ZIP 已包含离线依赖、说明和三个示例。也可以直接克隆本仓库，根目录的安装脚本和示例可直接使用，无需再次解压 downloads 里的副本。
+
+| 文件 | 说明 |
+| --- | --- |
+| [01_heat.py](01_heat.py) | 自定义一维热方程，给出初值和边界后查询指定点 |
+| [02_theory_rt.py](02_theory_rt.py) | 理论物理，求矩形区域上的静态极小面，核对两点深度 |
+| [03_fluid_couette.py](03_fluid_couette.py) | 流体力学，非稳态 Couette 流和解析速度核对 |
+| [my_problem.json](my_problem.json) | 自定义 PDE 模板，执行 `python solve_local.py my_problem.json` |
+| [demo](demo/) | 下载后用浏览器打开 gallery.html 或 flow.html，离线查看历史曲线和动画 |
+
+## 安装
+
+[完整安装包](https://lyc-yeye.github.io/pinnsolve/downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip) 包含离线 wheel、安装脚本、PDF 和三个示例。可通过 [SHA256 清单](https://lyc-yeye.github.io/pinnsolve/downloads/SHA256SUMS.txt) 核对文件。请从本仓库或项目主页下载，避免从其他索引安装同名项目。
+
+完整解压后，在该目录使用平时的 Python 执行以下命令。
+
+```powershell
+python install_here.py
+python 01_heat.py
+```
+
+已有 Python 和 pip 的使用者也可单独下载 [wheel](https://lyc-yeye.github.io/pinnsolve/downloads/pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl)，然后在其所在目录安装。
+
+```powershell
+python -m pip install --no-index --no-deps ./pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl
+```
+
+## 本地使用
+
+```python
+import pinnsolve as ps
+
+problem = ps.fm.example("couette")
+model = ps.solve(problem)
+print(model.converged, model.predictions)
+print(model.predict([[0.5, 0.2]]))
+```
+
+可用 `ps.tp.example("rt")` 获取理论物理示例。自定义 PDE 请参考指南和包内的 `01_heat.py`。收敛标记只反映内部检查，使用结果前请独立核验。历史算例馆的 56 条记录包含参数变体和多种观测量，部分历史方法未随本版发布。网站只提供下载和结果回放，求解在本机完成。
+
+## 运行环境
+
+当前版本在本地 CPU 上计算，求解子进程不使用 GPU。示例运行后请查看工作目录中的 pinnsolve_runs。安装过程中不需要单独安装 Python 3.11 或改变全局 CUDA 设置。安装包包含编译后的核心和本地运行时，本仓库不提供训练源码。
+
+## 合作
+
+欢迎材料力学、石油工程、地球物理及其他领域的研究者提供公开基准、方程和可复现的验证方案。联系 [李羽裳](https://lyc-yeye.github.io/) · [liysh96@mail2.sysu.edu.cn](mailto:liysh96@mail2.sysu.edu.cn)。
+
+© 2026 PINNSOLVE。保留所有权利。允许下载并在本地使用，请勿再分发或转授权。第三方组件保留各自许可。
