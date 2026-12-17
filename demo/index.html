@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本地 Python 方程求解库 · PINNSOLVE</title><link rel="stylesheet" href="style.css?v=1217"></head><body>
+<header><nav class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 22Q8 22 12 10T24 12T36 12M2 29Q9 29 14 18T25 20T36 20M7 34Q13 33 17 26T27 28T36 28"/></svg> PINNSOLVE</a>
+<div class="nav"><a href="gallery.html">算例馆</a><a href="index.html#examples">使用示例</a><a href="index.html#install">下载</a><a href="index.html#join">合作</a></div><a class="lang" id="lang" href="en.html">English</a></nav></header>
+<main>
+ <section class="hero"><div class="wrap split">
+ <div><small>PYTHON　/　WINDOWS x64　·　0.2.0rc3</small><h1>PINNSOLVE</h1>
+ <h2>用 Python 在本地求解偏微分方程</h2>
+ <p>写下方程、初值和边界条件，求解后在任意域内测点查询结果。这里收录理论物理与流体力学的历史算例、参考解和误差记录。</p>
+ <div class="line"><a class="cta" href="gallery.html">浏览全部 56 条算例　→</a><a class="btn" href="#install">下载 Python 库 ↓</a></div>
+ <p class="note">50 条通过各自验收，6 条受限。含参数变体和同一演化的多种观测。</p></div>
+ <div class="visual"><div class="line"><b>Sedov–Taylor</b><div class="fields"><button aria-pressed="true">密度</button><button aria-pressed="false">速度</button><button aria-pressed="false">压力</button></div></div>
+ <canvas width="1120" height="680" id="wave" aria-label="Sedov–Taylor"></canvas><div class="line"><button id="play" aria-label="播放">▶</button><input id="step" aria-label="t" type="range" min="1" max="80" value="60"><code id="read">t = 0.1500</code></div><div class="line note">中心截面 · 高度按当前帧归一化<a href="flow.html">查看三维剖切 ↗</a></div></div></div></section>
+ <section class="wrap block" id="results"><small>01　/　RESULTS</small><div class="line"><h2>从一条曲线看懂一个问题</h2><a class="cta" href="gallery.html">进入算例馆 · 56 条记录 →</a></div>
+ <div class="three" id="cards"></div>
+ <div class="split motion"><div><small>FLOW ARCHIVE</small><h2>看流场如何演化</h2><p>拖动剖切球，或播放数值结果生成的短片。</p></div><div><a class="movie" href="flow.html"><small>01</small>球对称波与三场剖面<b>↗</b></a><a class="movie" href="vortices.html"><small>02</small>三维涡流与顶盖方腔<b>↗</b></a><a class="movie" href="mach.html"><small>03</small>Mach 3 激波反射<b>↗</b></a></div></div></section>
+ <section class="tint" id="examples"><div class="wrap block" id="compute"><small>02　/　PYTHON</small><div class="line"><h2>从代码到曲线</h2><a href="../PINNSOLVE_使用指南_rc3.pdf">安装与使用手册 · PDF ↗</a></div>
+ <p>复制示例到本地 Python 运行。右侧曲线由解析式绘制，圆点对应 predict 的查询位置。网页只做展示。</p>
+ <div class="tabs"><button aria-pressed="true">自定义热方程</button><button aria-pressed="false">理论物理 · 极小面</button><button aria-pressed="false">流体力学 · Couette 流</button></div>
+ <div class="split pair"><div class="code"><div class="line"><code>Python</code><button id="copy">复制代码</button></div><pre id="snippet"></pre><a id="source" href="https://github.com/Lyc-yeye/PINNSOLVE">完整算例代码 ↗</a></div>
+ <div class="result"><small>解析参考曲线</small><h3 id="probe"></h3><div id="plot"></div><p id="eq"></p></div></div>
+ </div></section>
+ <section class="wrap block" id="install"><small>03　/　DOWNLOAD</small><h2>版本与安装</h2>
+ <div class="paper"><div class="line"><h3>0.2.0rc3　·　Windows x64</h3><small>当前候选版</small></div>
+ <p>64 位 CPython 3.11 及以上。3.11 至 3.15 已验证安装、导入和核心加载，更新版本待验证。历史记录包含研究版本的结果，当前包仅支持部分方程结构。</p>
+ <div class="line links"><a class="cta" href="../downloads/PINNSOLVE-0.2.0rc3-Windows-x64.zip">↓ 完整安装包 · 58.7 MB</a><a class="btn" href="../pinnsolve-0.2.0rc3-1-py3-none-win_amd64.whl">↓ Wheel · 58.4 MB</a><a href="../SHA256SUMS.txt">SHA256 ↗</a><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a></div>
+ <p>解压完整 ZIP，在解压目录中用目标解释器运行以下命令。VS Code 中也请选择同一解释器。</p><pre>python install_here.py
+python 01_heat.py</pre></div>
+ <div class="line pending"><b>下一版本</b>尚未发布</div><div class="line pending"><b>历史版本</b>暂无其他公开版本</div></section>
+ <section class="tint" id="join"><div class="wrap block"><small>04　/　COLLABORATE</small><h2>一起验证新领域的方程</h2><p>我是 yeye。欢迎材料力学、石油工程、地球物理等方向的研究者来信。可以从一个问题开始，告诉我方程、边界条件、想测的物理量和可公开的参考结果。</p><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn ↗</a></div></section>
+ </main><script src="data.js"></script><script src="app.js?v=1217"></script>
+<footer><div class="wrap line"><span>© 2026 yeye · PINNSOLVE</span><a href="https://github.com/Lyc-yeye/PINNSOLVE">GitHub ↗</a><a href="https://lyc-yeye.github.io/">个人主页 ↗</a><a href="mailto:liysh96@mail2.sysu.edu.cn">liysh96@mail2.sysu.edu.cn</a></div></footer>
+<script>document.getElementById('lang').onclick=function(){this.href=this.href.split('#')[0]+location.hash}</script></body></html>

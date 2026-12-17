@@ -2,7 +2,7 @@
 
 面向理论物理与流体力学的本地 Python 求解库。使用 Windows x64 与 64 位 Python 3.11 及以上版本。3.11 至 3.15 已验证安装和核心加载。后续版本尚未验证。
 
-[项目主页](https://lyc-yeye.github.io/pinnsolve/) · [算例馆](https://lyc-yeye.github.io/pinnsolve/gallery.html) · [动态演示](https://lyc-yeye.github.io/pinnsolve/flow.html) · [中文指南](https://lyc-yeye.github.io/pinnsolve/downloads/guide.pdf)
+[项目主页](https://lyc-yeye.github.io/pinnsolve/) · [算例馆](https://lyc-yeye.github.io/pinnsolve/gallery.html) · [三维剖切](https://lyc-yeye.github.io/pinnsolve/flow.html) · [涡流和方腔](https://lyc-yeye.github.io/pinnsolve/vortices.html) · [激波反射](https://lyc-yeye.github.io/pinnsolve/mach.html) · [English](https://lyc-yeye.github.io/pinnsolve/en.html) · [中文指南](https://lyc-yeye.github.io/pinnsolve/downloads/guide.pdf)
 
 ## 快速开始
 
@@ -16,7 +16,7 @@
 | [02_theory_rt.py](02_theory_rt.py) | 理论物理，求矩形区域上的静态极小面，核对两点深度 |
 | [03_fluid_couette.py](03_fluid_couette.py) | 流体力学，非稳态 Couette 流和解析速度核对 |
 | [my_problem.json](my_problem.json) | 自定义 PDE 模板，执行 `python solve_local.py my_problem.json` |
-| [demo](demo/) | 下载后用浏览器打开 gallery.html 或 flow.html，离线查看历史曲线和动画 |
+| [demo](demo/) | 保留整个 demo 文件夹，打开 index.html。56 条记录可查询方程、验证方法及文献，可离线回放和导出 CSV |
 
 ## 安装
 
@@ -54,6 +54,6 @@ print(model.predict([[0.5, 0.2]]))
 
 ## 合作
 
-欢迎材料力学、石油工程、地球物理及其他领域的研究者提供公开基准、方程和可复现的验证方案。联系 [李羽裳](https://lyc-yeye.github.io/) · [liysh96@mail2.sysu.edu.cn](mailto:liysh96@mail2.sysu.edu.cn)。
+欢迎材料力学、石油工程、地球物理及其他领域的研究者提供公开基准、方程和可复现的验证方案。联系 [yeye](https://lyc-yeye.github.io/) · [liysh96@mail2.sysu.edu.cn](mailto:liysh96@mail2.sysu.edu.cn)。
 
 © 2026 PINNSOLVE。保留所有权利。允许下载并在本地使用，请勿再分发或转授权。第三方组件保留各自许可。
