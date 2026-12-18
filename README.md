@@ -4,7 +4,7 @@
 
 Define and solve supported physics problems locally in Python. The package combines physics-informed models with specialized numerical methods.
 
-[官网 · Website](https://lyc-yeye.github.io/pinnsolve/) · [新版算例 · Cases](https://lyc-yeye.github.io/pinnsolve/release.html) · [中文手册](https://lyc-yeye.github.io/pinnsolve/downloads/guide.pdf) · [English guide](https://lyc-yeye.github.io/pinnsolve/downloads/guide-en.pdf) · [更新日志 · Changes](CHANGELOG.md)
+[官网 · Website](https://lyc-yeye.github.io/pinnsolve/) · [64 条算例 · Gallery](https://lyc-yeye.github.io/pinnsolve/gallery.html) · [本次新增 8 条 · New in 2.0.0](https://lyc-yeye.github.io/pinnsolve/gallery.html?release=2.0.0) · [中文手册](https://lyc-yeye.github.io/pinnsolve/downloads/guide.pdf) · [English guide](https://lyc-yeye.github.io/pinnsolve/downloads/guide-en.pdf) · [更新日志 · Changes](CHANGELOG.md)
 
 ## 安装 / Install
 
