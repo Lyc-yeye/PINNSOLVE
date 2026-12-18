@@ -1,3 +1,0 @@
-﻿PINNSOLVE 2.0.0
-请完整解压，使用项目的 Python 运行 install_here.py。首次使用请读 guide.pdf。
-Extract the full kit, run install_here.py and open guide-en.pdf.
