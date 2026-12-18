@@ -1,4 +1,4 @@
-"""Solve a local PDE from JSON. Pass --device cuda for supported Windows problems."""
+"""Solve a local PDE from JSON. Pass --device cuda for supported Windows and Linux problems."""
 import argparse
 from pathlib import Path
 import pinnsolve as ps
@@ -9,14 +9,14 @@ def main():
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if getattr(ps, "__version__", None) != "0.2.0rc4":
+    if getattr(ps, "__version__", None) != "2.0.0":
         raise SystemExit("Run install_here.py with this Python first.")
     model = ps.solve(args.problem, device=args.device, output=args.output)
     print("Fitting device", args.device)
     print("Saved model", model.directory)
     print("CSV", model.predictions)
     print("Internal criteria met", model.converged)
-    print("Report", model.directory / "report.json")
+    print("Report", model.directory / ("metrics.json" if (model.directory / "metrics.json").exists() else "report.json"))
     if args.device == "cuda":
         print("CUDA operations", model.directory / "cuda_fit.json")
     if not model.converged:

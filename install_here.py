@@ -5,13 +5,13 @@ import subprocess, hashlib, importlib.util, importlib.metadata, os, sysconfig
 
 def main():
     here=Path(__file__).resolve().parent
-    wheel=here/"pinnsolve-0.2.0rc4-py3-none-win_amd64.whl"
+    wheel=here/"pinnsolve-2.0.0-py3-none-win_amd64.whl"
     print("Python",sys.version.split()[0],sys.executable,flush=True)
     if sys.version_info[:2]<(3,11) or sysconfig.get_platform()!="win-amd64":
         raise SystemExit("Use 64-bit Windows Python 3.11 or newer.")
     if not wheel.is_file():
         raise SystemExit("Extract the entire archive into one directory first.")
-    if hashlib.sha256(wheel.read_bytes()).hexdigest()!="f2067bf9d9630cfe7fcab5acd6f30611b4f898f9999ccd622e6ccec2deecf908":
+    if hashlib.sha256(wheel.read_bytes()).hexdigest()!="4b66346f0c6ce6557bc675d56b678bdbb9282714073631c1a91d7ce94c41198a":
         raise SystemExit("Wheel hash mismatch. Obtain a fresh copy from the author.")
     spec=importlib.util.find_spec("pinnsolve")
     if spec is not None:
@@ -19,7 +19,7 @@ def main():
             dist=importlib.metadata.distribution("pinnsolve")
             location=Path(dist.locate_file("pinnsolve/__init__.py")).resolve()
             ours=(location==Path(spec.origin).resolve() and (location.parent/"binaries.json").is_file()
-                  and dist.version in ("0.2.0rc2","0.2.0rc3","0.2.0rc4") and dist.metadata.get("License")=="Proprietary")
+                  and dist.version in ("0.2.0rc2","0.2.0rc3","0.2.0rc4","2.0.0") and dist.metadata.get("License")=="Proprietary")
         except (importlib.metadata.PackageNotFoundError,TypeError):
             ours=False
         if not ours:
