@@ -1,10 +1,6 @@
 __pycache__/
-*.log
-pinnsolve_runs/
+pinosolve_runs/
 .venv/
-.env
-*.pyd
-*.pyx
-*.npz
 *.pt
-*.key
+*.pyd
+*.npz

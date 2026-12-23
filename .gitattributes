@@ -1,4 +1,4 @@
-* -text
 *.whl binary
 *.zip binary
-*.pdf binary
+*.png binary
+*.py text eol=lf

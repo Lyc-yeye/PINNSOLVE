@@ -1,46 +1,44 @@
 {
-  "variables": [
-    "y",
-    "t"
-  ],
   "unknowns": [
     "u"
   ],
   "domain": {
-    "y": [
+    "x": [
       0,
       1
     ],
     "t": [
       0,
-      0.8
+      1
     ]
   },
-  "equations": [
-    "D(u,t)=0.08*D(u,y,2)"
-  ],
-  "conditions": [
+  "parameters": {
+    "k": 0.15
+  },
+  "closure": {
+    "diff": "k*D(u,x,2)"
+  },
+  "pde": "D(u,t)=diff",
+  "ic": [
     {
       "on": {
         "t": 0
       },
-      "equation": "u=sin(pi*y)"
-    },
+      "equation": "u=sin(pi*x)"
+    }
+  ],
+  "bc": [
     {
       "on": {
-        "y": 0
+        "x": 0
       },
       "equation": "u=0"
     },
     {
       "on": {
-        "y": 1
+        "x": 1
       },
       "equation": "u=0"
     }
-  ],
-  "query_grid": [
-    33,
-    33
   ]
 }

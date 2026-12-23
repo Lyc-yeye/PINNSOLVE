@@ -1,0 +1,1 @@
+{"name": "couette_invite_transient", "variables": ["y", "t"], "unknowns": ["u"], "domain": {"y": [0, 1], "t": [0, 0.8]}, "equations": ["D(u,t)=0.073*D(u,y,2)"], "conditions": [{"on": {"t": 0}, "equation": "u=0.15+0.78*y+0.24*sin(pi*y)-0.09*sin(2*pi*y)"}, {"on": {"y": 0}, "equation": "u=0.15"}, {"on": {"y": 1}, "equation": "u=0.93"}], "query_grid": [23, 17]}

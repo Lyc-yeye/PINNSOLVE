@@ -1,3 +1,3 @@
-﻿PINNSOLVE 0.3.0a1
-请完整解压，使用项目的 Python 运行 install_here.py。首次使用请读 guide.pdf。
-Extract the full kit, run install_here.py and open guide-en.pdf.
+PINOsolve 0.3.0a2
+请在独立的 CPython 3.11+ 虚拟环境中运行 python install_here.py，再运行 python check_solver.py。
+完整用法见 README.md。安装说明 https://lyc-yeye.github.io/pinnsolve/install.html

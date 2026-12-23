@@ -1,4 +1,3 @@
-Copyright 2026 PINNSOLVE. All rights reserved.
+Copyright 2026 PINOsolve. All rights reserved.
 You may install and use this software locally. No redistribution or sublicensing.
-
-Third-party components retain their respective licenses. See pinnsolve/_rt/LICENSE.txt and pinnsolve/_rt/notices/.
+Third-party components retain their respective licenses.
